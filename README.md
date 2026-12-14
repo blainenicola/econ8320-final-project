@@ -5,6 +5,8 @@ Final project for ECON 8320, Tools for Data Analysis.
 A Streamlit dashboard of U.S. labor market data from the Bureau of Labor
 Statistics (BLS), starting in January 2020.
 
+**Live dashboard:** https://econ8320-final-project-aan8orm9pgknypofte2stv.streamlit.app
+
 ## Files
 
 - `collect_data.py`: collects and cleans the BLS data
