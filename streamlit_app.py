@@ -15,15 +15,15 @@ DATA_DIR = Path(__file__).parent / "data"
 
 # Unit of each series, used in chart titles and table headings
 UNITS = {
-    "Total nonfarm employment": "thousands of jobs",
-    "Unemployment rate": "percent",
-    "U-6 underemployment rate": "percent",
-    "Labor force participation rate": "percent",
-    "Employment-population ratio": "percent",
-    "Average hourly earnings": "dollars",
-    "Average weekly hours": "hours",
-    "Manufacturing employment": "thousands of jobs",
-    "Leisure & hospitality employment": "thousands of jobs",
+    "Total Nonfarm Employment": "Thousands of Jobs",
+    "Unemployment Rate": "Percent",
+    "U-6 Underemployment Rate": "Percent",
+    "Labor Force Participation Rate": "Percent",
+    "Employment-population Ratio": "Percent",
+    "Average Hourly Earnings": "Dollars",
+    "Average Weekly Hours": "Hours",
+    "Manufacturing Employment": "thousands of jobs",
+    "Leisure & Hospitality Employment": "thousands of jobs",
 }
 
 # Blue and orange are easy to tell apart, including for colorblind readers
@@ -72,33 +72,33 @@ st.caption(
 )
 
 # Headline cards: latest value and change from the previous month
-payrolls = data["Total nonfarm employment"]  # in thousands
-unemployment = data["Unemployment rate"]
-u6 = data["U-6 underemployment rate"]
+payrolls = data["Total Nonfarm Employment"]  # in thousands
+unemployment = data["Unemployment Rate"]
+u6 = data["U-6 Underemployment Rate"]
 # fill_method=None stops pandas from filling in missing months
-wage_growth = data["Average hourly earnings"].pct_change(12, fill_method=None) * 100
+wage_growth = data["Average Hourly Earnings"].pct_change(12, fill_method=None) * 100
 
 col1, col2, col3, col4 = st.columns(4)
 col1.metric(
-    "Nonfarm employment",
+    "Nonfarm Employment",
     f"{payrolls.iloc[-1] / 1000:.1f}M",
     f"{payrolls.diff().iloc[-1] * 1000:+,.0f} jobs",
 )
 # delta_color="inverse" shows a rise in unemployment as red instead of green
 col2.metric(
-    "Unemployment rate",
+    "Unemployment Rate",
     f"{unemployment.iloc[-1]:.1f}%",
     f"{unemployment.diff().iloc[-1]:+.1f} pts",
     delta_color="inverse",
 )
 col3.metric(
-    "U-6 underemployment",
+    "U-6 Underemployment Rate",
     f"{u6.iloc[-1]:.1f}%",
     f"{u6.diff().iloc[-1]:+.1f} pts",
     delta_color="inverse",
 )
 col4.metric(
-    "Wage growth (year over year)",
+    "Wage Growth (year over year)",
     f"{wage_growth.iloc[-1]:.1f}%",
     f"{wage_growth.diff().iloc[-1]:+.1f} pts",
 )
@@ -118,7 +118,7 @@ st.caption(
 )
 
 # Jobs added: monthly change in nonfarm employment
-st.header("Jobs added each month")
+st.header("Jobs Added Each Month")
 # Calculate the change on the full data so the first selected month has a value
 jobs = (payrolls.diff() * 1000).loc[start:end].dropna().rename("Jobs").reset_index()
 jobs["Change"] = jobs["Jobs"].apply(lambda x: "Jobs lost" if x < 0 else "Jobs added")
@@ -138,26 +138,26 @@ st.caption(
 )
 
 # Rate comparison
-st.header("Comparing the rates")
+st.header("Comparing the Rates")
 left, right = st.columns(2)
 left.plotly_chart(
     line_chart(
-        selected[["Unemployment rate", "U-6 underemployment rate"]],
+        selected[["Unemployment Rate", "U-6 Underemployment Rate"]],
         "Unemployment (U-3) vs. U-6 (percent)",
     ),
     width="stretch",
 )
 right.plotly_chart(
     line_chart(
-        selected[["Labor force participation rate", "Employment-population ratio"]],
+        selected[["Labor Force Participation Rate", "Employment-population Ratio"]],
         "Participation vs. employment-population ratio (percent)",
     ),
     width="stretch",
 )
 
 # Sector view
-st.header("Goods vs. services")
-sectors = data[["Manufacturing employment", "Leisure & hospitality employment"]]
+st.header("Goods vs. Services")
+sectors = data[["Manufacturing Employment", "Leisure & Hospitality Employment"]]
 # Dividing by the first month (January 2020) puts both sectors on one scale
 indexed = sectors / sectors.iloc[0] * 100
 fig = line_chart(
@@ -167,11 +167,11 @@ fig.add_hline(y=100, line_dash="dot", line_color="gray")
 st.plotly_chart(fig, width="stretch")
 
 # Trend explorer
-st.header("Trend explorer")
+st.header("Trend Explorer")
 chosen = st.multiselect(
     "Choose one or more series",
     options=list(UNITS),
-    default=["Average hourly earnings", "Average weekly hours"],
+    default=["Average Hourly Earnings", "Average Weekly Hours"],
 )
 # The series use different units, so each one gets its own chart and scale
 columns = st.columns(2)
