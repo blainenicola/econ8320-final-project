@@ -1,0 +1,14 @@
+# Virtual environment and Python cache
+.venv/
+__pycache__/
+
+# Secrets (the BLS API key must never be committed)
+.env
+.streamlit/secrets.toml
+
+# Mac and Word temporary files
+.DS_Store
+~$*
+
+# Local Claude Code settings
+.claude/
