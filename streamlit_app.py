@@ -42,13 +42,13 @@ def load_data(modified_time):
 
 
 def line_chart(df, title):
-    """Draw each column of df as a line. Missing months show up as gaps."""
+    # Draw each column of df as a line. Missing months show up as gaps.
     fig = px.line(df, title=title, color_discrete_sequence=[BLUE, ORANGE])
     return style_chart(fig)
 
 
 def style_chart(fig):
-    """Apply the same layout to every chart."""
+    # Apply the same layout to every chart.
     fig.update_layout(
         height=360,
         hovermode="x unified",  # one tooltip listing every value for the month
@@ -103,7 +103,7 @@ col4.metric(
     f"{wage_growth.diff().iloc[-1]:+.1f} pts",
 )
 
-# --- Date range: applies to every chart and the table below ------------------
+# Date range: applies to every chart and the table below
 st.divider()
 start, end = st.select_slider(
     "Date range for the charts and table",
