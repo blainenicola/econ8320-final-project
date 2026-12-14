@@ -1,6 +1,6 @@
 # U.S. Labor Market Dashboard
 
-Final project for ECON 8320, Tools for Data Analysis (Blaine Nicola).
+Final project for ECON 8320, Tools for Data Analysis.
 
 A Streamlit dashboard of U.S. labor market data from the Bureau of Labor
 Statistics (BLS), starting in January 2020.

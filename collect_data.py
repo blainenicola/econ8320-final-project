@@ -38,7 +38,7 @@ SERIES = {
 
 
 def fetch_series(start_year, end_year):
-    """Request all series from BLS and return the raw list of series."""
+    #Request all series from BLS and return the raw list of series.
     payload = {
         "seriesid": list(SERIES),
         "startyear": str(start_year),
@@ -62,7 +62,7 @@ def fetch_series(start_year, end_year):
 
 
 def clean_series(raw_series):
-    """Turn the raw BLS response into a tidy table, one row per series-month."""
+    # Turn the raw BLS response into a tidy table, one row per series-month.
     rows = []
     for series in raw_series:
         if not series["data"]:
@@ -91,7 +91,7 @@ def clean_series(raw_series):
 
 
 def merge_data(stored, new):
-    """Add new rows to the stored data, keeping the newest value for each month."""
+    # Add new rows to the stored data, keeping the newest value for each month.
     combined = pd.concat([stored, new])
     combined = combined.drop_duplicates(subset=["series_id", "date"], keep="last")
     return combined.sort_values(["series_id", "date"]).reset_index(drop=True)
