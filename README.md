@@ -24,3 +24,9 @@ streamlit run streamlit_app.py
 
 No API key is needed. To use a registered BLS key, set the `BLS_API_KEY`
 environment variable before running `collect_data.py`.
+
+## Automatic updates
+
+`.github/workflows/update_data.yml` runs `collect_data.py` daily from the 1st
+to the 14th of each month and commits the data only when BLS has published
+something new. It can also be started by hand from the Actions tab.

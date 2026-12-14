@@ -1,0 +1,50 @@
+# Collects new BLS data and commits it to this repository.
+# The commit makes Streamlit Community Cloud redeploy the dashboard.
+name: Update labor data
+
+on:
+  # Every day from the 1st to the 14th at 14:00 UTC. The jobs report comes out
+  # at 8:30 AM Eastern, but its date moves, so we check daily instead of
+  # relying on one date. Days without new data end without a commit.
+  schedule:
+    - cron: "0 14 1-14 * *"
+  # Adds a "Run workflow" button on the Actions tab
+  workflow_dispatch:
+
+# Lets the workflow push its commit to this repository
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Collect data
+        env:
+          # Saved under Settings > Secrets and variables > Actions.
+          # If it is missing, the script uses the public API instead.
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+        run: python collect_data.py
+
+      - name: Commit the data if it changed
+        run: |
+          git add data
+          if git diff --staged --quiet; then
+            echo "No new data to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update labor data"
+            git push
+          fi
