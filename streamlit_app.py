@@ -42,13 +42,13 @@ def load_data(modified_time):
 
 
 def line_chart(df, title):
-    """Draw each column of df as a line. Missing months show up as gaps."""
+    #Draw each column of df as a line. Missing months show up as gaps.
     fig = px.line(df, title=title, color_discrete_sequence=[BLUE, ORANGE])
     return style_chart(fig)
 
 
 def style_chart(fig):
-    """Apply the same layout to every chart."""
+    #Apply the same layout to every chart.
     fig.update_layout(
         height=360,
         hovermode="x unified",  # one tooltip listing every value for the month
@@ -71,7 +71,7 @@ st.caption(
     "Source: U.S. Bureau of Labor Statistics, seasonally adjusted."
 )
 
-# --- Headline cards: latest value and change from the previous month ---------
+# Headline cards: latest value and change from the previous month
 payrolls = data["Total nonfarm employment"]  # in thousands
 unemployment = data["Unemployment rate"]
 u6 = data["U-6 underemployment rate"]
@@ -103,12 +103,13 @@ col4.metric(
     f"{wage_growth.diff().iloc[-1]:+.1f} pts",
 )
 
-# --- Date range: applies to every chart and the table below ------------------
+# Date range: applies to every chart and the table below
+# It opens on the latest 12 months; drag the start back to January 2020
 st.divider()
 start, end = st.select_slider(
     "Date range for the charts and table",
     options=list(data.index),
-    value=(data.index[0], data.index[-1]),
+    value=(data.index[-12], data.index[-1]),
     format_func=lambda date: f"{date:%b %Y}",
 )
 selected = data.loc[start:end]
@@ -117,7 +118,7 @@ st.caption(
     "no October 2025 value because of the government shutdown."
 )
 
-# --- Jobs added: monthly change in nonfarm employment ------------------------
+# Jobs added: monthly change in nonfarm employment
 st.header("Jobs added each month")
 # Calculate the change on the full data so the first selected month has a value
 jobs = (payrolls.diff() * 1000).loc[start:end].dropna().rename("Jobs").reset_index()
@@ -133,11 +134,11 @@ fig = px.bar(
 fig.update_traces(hovertemplate="%{y:,.0f}")
 st.plotly_chart(style_chart(fig), width="stretch")
 st.caption(
-    "The 2020 COVID months are so large that they flatten the rest. Move the "
-    "start date to 2021 or later to see recent months clearly."
+    "Move the start date back to see earlier years. The 2020 COVID months are so "
+    "large that including them flattens the rest of the chart."
 )
 
-# --- Rate comparison ---------------------------------------------------------
+# Rate comparison
 st.header("Comparing the rates")
 left, right = st.columns(2)
 left.plotly_chart(
@@ -155,7 +156,7 @@ right.plotly_chart(
     width="stretch",
 )
 
-# --- Sector view -------------------------------------------------------------
+# Sector view
 st.header("Goods vs. services")
 sectors = data[["Manufacturing employment", "Leisure & hospitality employment"]]
 # Dividing by the first month (January 2020) puts both sectors on one scale
@@ -166,7 +167,7 @@ fig = line_chart(
 fig.add_hline(y=100, line_dash="dot", line_color="gray")
 st.plotly_chart(fig, width="stretch")
 
-# --- Trend explorer ----------------------------------------------------------
+# Trend explorer
 st.header("Trend explorer")
 chosen = st.multiselect(
     "Choose one or more series",
@@ -180,7 +181,7 @@ for i, name in enumerate(chosen):
     fig.update_layout(showlegend=False)
     columns[i % 2].plotly_chart(fig, width="stretch")
 
-# --- Data table and download -------------------------------------------------
+# Data table and download
 st.header("Data")
 table = selected[list(UNITS)].sort_index(ascending=False)
 table.columns = [f"{name} ({unit})" for name, unit in UNITS.items()]
