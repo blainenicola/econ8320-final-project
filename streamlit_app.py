@@ -19,11 +19,11 @@ UNITS = {
     "Unemployment Rate": "Percent",
     "U-6 Underemployment Rate": "Percent",
     "Labor Force Participation Rate": "Percent",
-    "Employment-population Ratio": "Percent",
+    "Employment-Population Ratio": "Percent",
     "Average Hourly Earnings": "Dollars",
     "Average Weekly Hours": "Hours",
-    "Manufacturing Employment": "thousands of jobs",
-    "Leisure & Hospitality Employment": "thousands of jobs",
+    "Manufacturing Employment": "Thousands of Jobs",
+    "Leisure & Hospitality Employment": "Thousands of Jobs",
 }
 
 # Blue and orange are easy to tell apart, including for colorblind readers
@@ -98,7 +98,7 @@ col3.metric(
     delta_color="inverse",
 )
 col4.metric(
-    "Wage Growth (year over year)",
+    "Wage Growth (Year over Year)",
     f"{wage_growth.iloc[-1]:.1f}%",
     f"{wage_growth.diff().iloc[-1]:+.1f} pts",
 )
@@ -121,14 +121,14 @@ st.caption(
 st.header("Jobs Added Each Month")
 # Calculate the change on the full data so the first selected month has a value
 jobs = (payrolls.diff() * 1000).loc[start:end].dropna().rename("Jobs").reset_index()
-jobs["Change"] = jobs["Jobs"].apply(lambda x: "Jobs lost" if x < 0 else "Jobs added")
+jobs["Change"] = jobs["Jobs"].apply(lambda x: "Jobs Lost" if x < 0 else "Jobs Added")
 fig = px.bar(
     jobs,
     x="date",
     y="Jobs",
     color="Change",
-    color_discrete_map={"Jobs added": BLUE, "Jobs lost": RED},
-    title="Monthly change in total nonfarm employment",
+    color_discrete_map={"Jobs Added": BLUE, "Jobs Lost": RED},
+    title="Monthly Change in Total Nonfarm Employment",
 )
 fig.update_traces(hovertemplate="%{y:,.0f}")
 st.plotly_chart(style_chart(fig), width="stretch")
@@ -143,14 +143,14 @@ left, right = st.columns(2)
 left.plotly_chart(
     line_chart(
         selected[["Unemployment Rate", "U-6 Underemployment Rate"]],
-        "Unemployment (U-3) vs. U-6 (percent)",
+        "Unemployment (U-3) vs. U-6 (Percent)",
     ),
     width="stretch",
 )
 right.plotly_chart(
     line_chart(
-        selected[["Labor Force Participation Rate", "Employment-population Ratio"]],
-        "Participation vs. employment-population ratio (percent)",
+        selected[["Labor Force Participation Rate", "Employment-Population Ratio"]],
+        "Participation vs. Employment-Population Ratio (Percent)",
     ),
     width="stretch",
 )
@@ -161,7 +161,7 @@ sectors = data[["Manufacturing Employment", "Leisure & Hospitality Employment"]]
 # Dividing by the first month (January 2020) puts both sectors on one scale
 indexed = sectors / sectors.iloc[0] * 100
 fig = line_chart(
-    indexed.loc[start:end].round(1), "Sector employment (January 2020 = 100)"
+    indexed.loc[start:end].round(1), "Sector Employment (January 2020 = 100)"
 )
 fig.add_hline(y=100, line_dash="dot", line_color="gray")
 st.plotly_chart(fig, width="stretch")

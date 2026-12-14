@@ -25,20 +25,20 @@ UPDATED_FILE = DATA_DIR / "last_updated.txt"
 
 # BLS series ID -> readable name. All series are seasonally adjusted.
 SERIES = {
-    "CES0000000001": "Total nonfarm employment",  # thousands of jobs
-    "LNS14000000": "Unemployment rate",  # percent
-    "LNS11300000": "Labor force participation rate",  # percent
-    "LNS12300000": "Employment-population ratio",  # percent
-    "LNS13327709": "U-6 underemployment rate",  # percent
-    "CES0500000003": "Average hourly earnings",  # dollars, total private
-    "CES0500000002": "Average weekly hours",  # hours, total private
-    "CES3000000001": "Manufacturing employment",  # thousands of jobs
-    "CES7000000001": "Leisure & hospitality employment",  # thousands of jobs
+    "CES0000000001": "Total Nonfarm Employment",  # thousands of jobs
+    "LNS14000000": "Unemployment Rate",  # percent
+    "LNS11300000": "Labor Force Participation Rate",  # percent
+    "LNS12300000": "Employment-Population Ratio",  # percent
+    "LNS13327709": "U-6 Underemployment Rate",  # percent
+    "CES0500000003": "Average Hourly Earnings",  # dollars, total private
+    "CES0500000002": "Average Weekly Hours",  # hours, total private
+    "CES3000000001": "Manufacturing Employment",  # thousands of jobs
+    "CES7000000001": "Leisure & Hospitality Employment",  # thousands of jobs
 }
 
 
 def fetch_series(start_year, end_year):
-    #Request all series from BLS and return the raw list of series.
+    # Request all series from BLS and return the raw list of series.
     payload = {
         "seriesid": list(SERIES),
         "startyear": str(start_year),
